@@ -145,6 +145,7 @@ theorem mutualInfo_pair :
   rw [mutualInfo_eq_sub_condEntropy, mutualInfo_eq_sub_condEntropy, condMutualInfo]
   ring
 
+/-- The information in a pair of variables does not depend on their order. -/
 theorem mutualInfo_pair_comm : mutualInfo p X (pair Z Y) = mutualInfo p X (pair Y Z) := by
   rw [mutualInfo_eq_sub_condEntropy, mutualInfo_eq_sub_condEntropy,
     ← condEntropy_comp_of_injective p X (Y := pair Y Z) (g := Prod.swap) Prod.swap_injective]
@@ -206,16 +207,19 @@ noncomputable def errorProb (p : StdSimplex ℝ Ω) (X X' : Ω → A) : ℝ :=
 variable {X' : Ω → A}
 
 omit [Fintype A] in
+/-- The probability of error is not negative. -/
 theorem errorProb_nonneg : 0 ≤ errorProb p X X' :=
   Finset.sum_nonneg fun ω _ => by split <;> simp
 
 omit [Fintype A] in
+/-- The probability that the guess is right. -/
 theorem one_sub_errorProb :
     1 - errorProb p X X' = ∑ ω, if X ω = X' ω then p.weights ω else 0 := by
   rw [← p.total_of_fintype, errorProb, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun ω _ => by split <;> simp
 
 omit [Fintype A] in
+/-- The probability of error is at most 1. -/
 theorem errorProb_le_one : errorProb p X X' ≤ 1 := by
   rw [← sub_nonneg, one_sub_errorProb]
   exact Finset.sum_nonneg fun ω _ => by split <;> simp

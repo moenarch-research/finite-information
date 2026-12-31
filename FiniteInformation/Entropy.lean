@@ -49,6 +49,7 @@ variable {Ω A B C : Type*} [Fintype Ω] [Fintype A] [Fintype B] [Fintype C]
 /-- The entropy `-∑ p log p` of a distribution, in nats. -/
 noncomputable def entropy (p : StdSimplex ℝ A) : ℝ := ∑ a, negMulLog (p.weights a)
 
+/-- Entropy is not negative. -/
 theorem entropy_nonneg (p : StdSimplex ℝ A) : 0 ≤ entropy p :=
   Finset.sum_nonneg fun a _ => negMulLog_nonneg (p.weights_nonneg a) (p.weights_apply_le_one a)
 
@@ -99,6 +100,7 @@ noncomputable def uniform (A : Type*) [Fintype A] [Nonempty A] : StdSimplex ℝ 
   nonneg _ := by simp
   total := by simp [Finsupp.sum_fintype]
 
+/-- In the uniform distribution every outcome has the same weight. -/
 @[simp]
 theorem weights_uniform [Nonempty A] (a : A) :
     (uniform A).weights a = (Fintype.card A : ℝ)⁻¹ := rfl
@@ -136,6 +138,7 @@ theorem entropy_map_comp_of_injective {g : A → B} (hg : g.Injective) :
     entropy (p.map (g ∘ X)) = entropy (p.map X) := by
   simp only [entropy_map, Function.comp_apply, prob_comp_of_injective p hg]
 
+/-- The entropy of a pair of variables does not depend on their order. -/
 theorem entropy_pair_comm : entropy (p.map (pair Y X)) = entropy (p.map (pair X Y)) := by
   rw [← entropy_map_comp_of_injective p (X := pair X Y) (g := Prod.swap) Prod.swap_injective]
   rfl
@@ -187,6 +190,7 @@ theorem entropy_pi {A : ℕ → Type*} [∀ i, Fintype (A i)] (X : ∀ i, Ω →
     simp only [Prod.mk.injEq] at h
     exact funext fun i => i.lastCases h.1 fun i => congrFun h.2 i
 
+/-- Conditional entropy is not negative. -/
 theorem condEntropy_nonneg : 0 ≤ condEntropy p X Y :=
   Finset.sum_nonneg fun _ _ => mul_nonneg (prob_nonneg ..) <| Finset.sum_nonneg fun _ _ =>
     negMulLog_nonneg (div_nonneg (prob_nonneg ..) (prob_nonneg ..))
@@ -297,6 +301,7 @@ theorem mutualInfo_eq_sub_condEntropy :
   rw [mutualInfo_eq, entropy_pair]
   ring
 
+/-- Mutual information is symmetric. -/
 theorem mutualInfo_comm : mutualInfo p Y X = mutualInfo p X Y := by
   rw [mutualInfo_eq, mutualInfo_eq, entropy_pair_comm]
   ring

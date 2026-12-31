@@ -102,6 +102,7 @@ noncomputable def relEntropy (p q : StdSimplex ℝ A) : ℝ :=
 
 variable {p q : StdSimplex ℝ A}
 
+/-- A distribution has relative entropy 0 with respect to itself. -/
 @[simp]
 theorem relEntropy_self (p : StdSimplex ℝ A) : relEntropy p p = 0 :=
   Finset.sum_eq_zero fun a _ => by by_cases h : p.weights a = 0 <;> simp [h]
@@ -165,6 +166,7 @@ noncomputable def measure (p : StdSimplex ℝ A) : Measure A :=
 variable [MeasurableSingletonClass A] (p q : StdSimplex ℝ A)
 
 omit [Fintype A] in
+/-- The measure of a point is its weight. -/
 @[simp]
 theorem measure_singleton (a : A) : measure p {a} = ENNReal.ofReal (p.weights a) := by
   rw [measure, withDensity_apply _ (measurableSet_singleton a), lintegral_singleton]
@@ -177,6 +179,7 @@ instance : IsProbabilityMeasure (measure p) := by
     ENNReal.ofReal_one]
 
 variable {p q} in
+/-- Absolute continuity of the measures means that `p` vanishes where `q` does. -/
 theorem measure_absolutelyContinuous_iff :
     measure p ≪ measure q ↔ ∀ a, q.weights a = 0 → p.weights a = 0 := by
   constructor
