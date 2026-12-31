@@ -137,6 +137,17 @@ example (p : StdSimplex ℝ Bool) (X X' : Bool → Unit) (Y Y' : Bool → Bool) 
   · refine condEntropy_le_errorProb.trans_eq ?_
     norm_num
 
+/-- The probability of error is the probability of the event that the guess is wrong. For two fair
+coins, the second as a guess of the first, it is 1/2, and for the opposite guess it is 1. -/
+theorem errorProb_eq_prob {Ω A : Type*} [Fintype Ω] [DecidableEq A] (p : StdSimplex ℝ Ω)
+    (X X' : Ω → A) : errorProb p X X' = prob p (fun ω => decide (X ω = X' ω)) false := by
+  rw [prob_eq_sum]
+  exact Finset.sum_congr rfl fun ω _ => by by_cases h : X ω = X' ω <;> simp [h]
+
+example : errorProb coins Prod.fst Prod.snd = 1 / 2 ∧
+    errorProb coins Prod.fst (fun ω => !ω.1) = 1 := by
+  constructor <;> norm_num [errorProb, coins, Fintype.sum_prod_type]
+
 /-- A Markov chain in which the last step loses information, and one in which it does not. -/
 example : (CondIndep coins id Prod.fst id ∧ mutualInfo coins id Prod.fst < mutualInfo coins id id) ∧
     mutualInfo coins id Prod.swap = mutualInfo coins id id := by
@@ -188,6 +199,36 @@ example : let c : Fin 3 → List Bool := fun _ => [true]
 Kraft's inequality. -/
 example : ∑ a, (1 / (2 : ℕ) : ℝ) ^ shannonLength 2 (.single true : StdSimplex ℝ Bool) a = 2 := by
   norm_num [shannonLength]
+
+/-- What Shannon's lengths mean: `shannonLength d p a` is the least `l` for which there are at least
+`1 / P(a)` words of `l` letters. -/
+theorem shannonLength_le_iff {A : Type*} [Fintype A] {d : ℕ} (hd : 1 < d) (p : StdSimplex ℝ A)
+    {a : A} (ha : p.weights a ≠ 0) (l : ℕ) :
+    shannonLength d p a ≤ l ↔ 1 ≤ p.weights a * (d : ℝ) ^ l := by
+  have hd1 : (1 : ℝ) < d := by exact_mod_cast hd
+  have hp := (p.weights_nonneg a).lt_of_ne' ha
+  have h0 : (0 : ℝ) < (d : ℝ) ^ l := by positivity
+  rw [shannonLength, Nat.ceil_le, neg_le, le_logb_iff_rpow_le hd1 hp, rpow_neg (by positivity),
+    rpow_natCast, inv_le_iff_one_le_mul₀ h0]
+
+/-- For the probabilities 3/4 and 1/4 the lengths are 1 and 2: the more probable outcome cannot have
+the empty word. -/
+example : let p : StdSimplex ℝ Bool :=
+      .duple true false (s := 3 / 4) (t := 1 / 4) (by norm_num) (by norm_num) (by norm_num)
+    shannonLength 2 p true = 1 ∧ shannonLength 2 p false = 2 := by
+  intro p
+  have h1 : p.weights true = 3 / 4 := by simp [p]
+  have h2 : p.weights false = 1 / 4 := by simp [p]
+  have key {a : Bool} (h : p.weights a ≠ 0) (l : ℕ) := shannonLength_le_iff one_lt_two p h l
+  constructor
+  · refine le_antisymm ((key (by rw [h1]; norm_num) 1).2 (by rw [h1]; norm_num)) ?_
+    by_contra! h
+    have := (key (by rw [h1]; norm_num) 0).1 (by omega)
+    norm_num [h1] at this
+  · refine le_antisymm ((key (by rw [h2]; norm_num) 2).2 (by rw [h2]; norm_num)) ?_
+    by_contra! h
+    have := (key (by rw [h2]; norm_num) 1).1 (by omega)
+    norm_num [h2] at this
 
 /-- Shannon's lengths for `(1/2, 1/2)` are 1 and 1. -/
 example (a : Bool) : shannonLength 2 (uniform Bool) a = 1 := by

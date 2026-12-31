@@ -41,22 +41,28 @@ noncomputable def prob (a : A) : ℝ := (p.map X).weights a
 /-- Two random variables as one. -/
 def pair (ω : Ω) : A × B := (X ω, Y ω)
 
+/-- The weight of `a` in the law of `X` is the probability that `X` is `a`. -/
 @[simp]
 theorem weights_map (a : A) : (p.map X).weights a = prob p X a := rfl
 
 @[simp]
 theorem pair_apply (ω : Ω) : pair X Y ω = (X ω, Y ω) := rfl
 
+/-- The outcome itself, as a random variable, has the given distribution. -/
 theorem prob_id (ω : Ω) : prob p id ω = p.weights ω := by
   rw [prob, StdSimplex.map_id]
 
+/-- Probabilities under the law of `X` are probabilities on the original space. -/
 theorem prob_map (g : A → B) (b : B) : prob (p.map X) g b = prob p (g ∘ X) b := by
   rw [prob, prob, StdSimplex.map_comp]
 
+/-- No probability is negative. -/
 theorem prob_nonneg (a : A) : 0 ≤ prob p X a := (p.map X).weights_nonneg a
 
+/-- No probability is greater than 1. -/
 theorem prob_le_one (a : A) : prob p X a ≤ 1 := (p.map X).weights_apply_le_one a
 
+/-- The probabilities of all values add up to 1. -/
 @[simp]
 theorem sum_prob [Fintype A] : ∑ a, prob p X a = 1 := (p.map X).total_of_fintype
 
@@ -86,6 +92,7 @@ theorem sum_prob_mul [Fintype A] (f : A → ℝ) :
   simp
 
 variable {X} in
+/-- A value has probability 0 iff all points where it is taken have weight 0. -/
 theorem prob_eq_zero_iff {a : A} : prob p X a = 0 ↔ ∀ ω, X ω = a → p.weights ω = 0 := by
   classical
   rw [prob_eq_sum, Finset.sum_eq_zero_iff_of_nonneg fun ω _ => by split <;> simp]
@@ -100,10 +107,12 @@ theorem weights_le_prob (ω : Ω) : p.weights ω ≤ prob p X (X ω) := by
         (fun ω _ => by split <;> simp) (Finset.mem_univ ω)
 
 variable {p} in
+/-- The value at a point of positive weight has positive probability. -/
 theorem prob_pos {ω : Ω} (h : p.weights ω ≠ 0) : 0 < prob p X (X ω) :=
   (lt_of_le_of_ne (p.weights_nonneg ω) h.symm).trans_le (weights_le_prob p X ω)
 
 variable {p} in
+/-- The pair of values at a point of positive weight has positive probability. -/
 theorem prob_pair_pos {ω : Ω} (h : p.weights ω ≠ 0) : 0 < prob p (pair X Y) (X ω, Y ω) :=
   prob_pos (pair X Y) h
 
@@ -149,9 +158,11 @@ theorem prob_le_prob_comp (g : A → B) (a : A) : prob p X a ≤ prob p (g ∘ X
   · rw [ite_eq_right h]
     split <;> simp
 
+/-- A pair of values is at most as probable as the first value. -/
 theorem prob_pair_le_left (a : A) (b : B) : prob p (pair X Y) (a, b) ≤ prob p X a :=
   prob_le_prob_comp p Prod.fst (a, b)
 
+/-- A pair of values is at most as probable as the second value. -/
 theorem prob_pair_le_right (a : A) (b : B) : prob p (pair X Y) (a, b) ≤ prob p Y b :=
   prob_le_prob_comp p Prod.snd (a, b)
 
@@ -165,6 +176,7 @@ noncomputable def prod [Fintype A] [Fintype B] (p : StdSimplex ℝ A) (q : StdSi
   total := by
     simp [Finsupp.sum_fintype, Fintype.sum_prod_type, ← Finset.mul_sum]
 
+/-- In two independent draws the weights are multiplied. -/
 @[simp]
 theorem weights_prod [Fintype A] [Fintype B] (p : StdSimplex ℝ A) (q : StdSimplex ℝ B)
     (x : A × B) : (prod p q).weights x = p.weights x.1 * q.weights x.2 := rfl
@@ -180,9 +192,11 @@ def CondIndep : Prop := ∀ a b c,
 
 variable {p X Y Z}
 
+/-- Independence is symmetric. -/
 theorem Indep.symm (h : Indep p X Y) : Indep p Y X := fun b a => by
   rw [prob_pair_comm, h, mul_comm]
 
+/-- Conditional independence is symmetric. So a Markov chain can be read backwards. -/
 theorem CondIndep.symm (h : CondIndep p X Y Z) : CondIndep p Y X Z := fun b a c => by
   rw [mul_comm (prob p (pair Y Z) _), ← h a b c]
   congr 1
