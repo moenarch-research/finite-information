@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="A symmetric arch. The entropy of a coin is 0 if heads has probability 0 or 1, and largest, one bit, at one half.">
+<path d="M60 40H380" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M220 40V220" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M60 30V220H390" fill="none" stroke="var(--soft)" stroke-width="1.6"/>
+<polyline points="60.0,220.0 63.2,205.5 66.4,194.5 69.6,185.0 72.8,176.4 76.0,168.4 79.2,161.1 82.4,154.1 85.6,147.6 88.8,141.4 92.0,135.6 95.2,130.0 98.4,124.7 101.6,119.7 104.8,114.8 108.0,110.2 111.2,105.8 114.4,101.6 117.6,97.6 120.8,93.7 124.0,90.1 127.2,86.5 130.4,83.2 133.6,80.0 136.8,76.9 140.0,74.0 143.2,71.2 146.4,68.5 149.6,66.0 152.8,63.6 156.0,61.4 159.2,59.2 162.4,57.2 165.6,55.3 168.8,53.5 172.0,51.9 175.2,50.3 178.4,48.9 181.6,47.6 184.8,46.3 188.0,45.2 191.2,44.2 194.4,43.3 197.6,42.6 200.8,41.9 204.0,41.3 207.2,40.8 210.4,40.5 213.6,40.2 216.8,40.1 220.0,40.0 223.2,40.1 226.4,40.2 229.6,40.5 232.8,40.8 236.0,41.3 239.2,41.9 242.4,42.6 245.6,43.3 248.8,44.2 252.0,45.2 255.2,46.3 258.4,47.6 261.6,48.9 264.8,50.3 268.0,51.9 271.2,53.5 274.4,55.3 277.6,57.2 280.8,59.2 284.0,61.4 287.2,63.6 290.4,66.0 293.6,68.5 296.8,71.2 300.0,74.0 303.2,76.9 306.4,80.0 309.6,83.2 312.8,86.5 316.0,90.1 319.2,93.7 322.4,97.6 325.6,101.6 328.8,105.8 332.0,110.2 335.2,114.8 338.4,119.7 341.6,124.7 344.8,130.0 348.0,135.6 351.2,141.4 354.4,147.6 357.6,154.1 360.8,161.1 364.0,168.4 367.2,176.4 370.4,185.0 373.6,194.5 376.8,205.5 380.0,220.0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="220" cy="40" r="5" fill="var(--mark)"/>
+<text x="50" y="45" style="text-anchor:end;fill:var(--soft);font-size:15px">1 bit</text>
+<text x="50" y="225" style="text-anchor:end;fill:var(--soft);font-size:15px">0</text>
+<text x="60" y="240" style="text-anchor:middle;fill:var(--soft);font-size:15px">0</text>
+<text x="220" y="240" style="text-anchor:middle;fill:var(--soft);font-size:15px">1/2</text>
+<text x="380" y="240" style="text-anchor:middle;fill:var(--soft);font-size:15px">1</text>
+<text x="220" y="262" style="text-anchor:middle;fill:var(--ink);font-size:15px">probability of heads</text>
+<text x="220" y="28" style="text-anchor:middle;fill:var(--ink);font-size:15px">fair coin</text>
+</svg>

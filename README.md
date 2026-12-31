@@ -4,6 +4,8 @@
 
 Shannon’s information theory for random variables with finitely many values, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/finite-information/)** · [all definitions and theorems](https://moenarch-research.github.io/finite-information/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -50,6 +52,16 @@ Everything is finite: the probability space and the sets of values. A distributi
 `relEntropy` is a real number. If the first distribution gives weight to a point where the second one does not, it is not the usual value `∞`, and it can be negative. The theorems exclude this case, and `klDiv_measure` covers it.
 
 The source coding bound is a lower bound. That codes with Shannon’s lengths exist is not proved: for this one needs the converse of Kraft’s inequality, which Mathlib does not have. Typical sequences, channel capacity and the coding theorems for long blocks are not covered.
+
+## Related work
+
+* [infotheorylib](https://github.com/matteonerini/infotheorylib) follows three textbooks and goes much further: network information theory, differential entropy, channel and rate distortion theorems. It contains the subjects of this library, also for finite probability spaces. It proves the converse of Kraft’s inequality and that codes with Shannon’s lengths exist, which is missing here.
+* [LeanInfoTheory](https://github.com/serhatemrecoban/LeanInfoTheory), [information-theory](https://github.com/FujiHaruka/information-theory) and [lean4-information-theory](https://github.com/vltanh/lean4-information-theory) contain entropy, mutual information and Fano’s inequality, and go on to channel coding theorems.
+* [lean-finite-entropy](https://github.com/Egly443/lean-finite-entropy) has entropy and relative entropy of weights on finite sets, for use in counting proofs, with estimates for binomial coefficients. [lean4_information_theory](https://github.com/wellecks/lean4_information_theory) has the first facts on entropy, and several other divergences.
+* [cslib-frontier](https://github.com/cslib-community/cslib-frontier) has the converse of Kraft’s inequality for infinite sequences of lengths.
+* Mathlib has the Kullback–Leibler divergence of measures, the binary entropy function and the Kraft–McMillan inequality. This library uses them.
+
+This library is small. Its distributions are points of Mathlib’s standard simplex, and it states when the main bounds on entropy are equalities.
 
 ## Checks
 
